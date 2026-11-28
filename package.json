@@ -1,0 +1,64 @@
+{
+  "name": "dr-mina-vet-clinic",
+  "version": "1.0.0",
+  "description": "نظام إدارة عيادة دكتور مينا نصيف البيطرية - نسخة الكمبيوتر والويب",
+  "author": "Dr. Mina Nassif Veterinary Clinic",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "electron": "electron .",
+    "build:exe": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.drmina.vetclinic",
+    "productName": "عيادة دكتور مينا نصيف البيطرية",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "عيادة دكتور مينا نصيف البيطرية",
+      "artifactName": "DrMinaVetClinic-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "DrMinaVetClinic-Portable-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8"
+  }
+}
